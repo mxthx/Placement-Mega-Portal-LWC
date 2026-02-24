@@ -1,0 +1,139 @@
+<template>
+
+    <lightning-card title="Campus Placement Management Portal">
+
+        <div class="portalWrapper">
+
+            <lightning-tabset variant="scoped">
+
+                <!-- 🟢 STUDENT -->
+                <lightning-tab label="Student">
+                    <div class="formBox">
+                        <lightning-record-edit-form object-api-name="Student__c" onsuccess={handleSuccess}>
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-input-field field-name="CGPA__c"></lightning-input-field>
+                            <lightning-button type="submit" label="Save Student" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-tab>
+
+                <!-- 🟡 STUDENT SKILLS -->
+                <lightning-tab label="Student Skills">
+                    <div class="formBox">
+                        <lightning-record-edit-form object-api-name="Student_Skill__c" onsuccess={handleSuccess}>
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Student__c"></lightning-input-field>
+                            <lightning-input-field field-name="Skill__c"></lightning-input-field>
+                            <lightning-input-field field-name="Profiency__c"></lightning-input-field>
+                            <lightning-button type="submit" label="Save Skill" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-tab>
+
+                <!-- 🔵 SKILLS -->
+                <lightning-tab label="Skills">
+                    <div class="formBox">
+                        <lightning-record-edit-form object-api-name="Skill__c" onsuccess={handleSuccess}>
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-button type="submit" label="Save Skill" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-tab>
+
+                <!-- 🟣 COMPANIES -->
+                <lightning-tab label="Companies">
+                    <div class="formBox">
+                        <lightning-record-edit-form object-api-name="Company__c" onsuccess={handleSuccess}>
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-button type="submit" label="Save Company" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-tab>
+
+                <!-- 🟠 JOB ROLES -->
+                <lightning-tab label="Job Roles">
+                    <div class="formBox">
+                        <lightning-record-edit-form object-api-name="Job_Role__c" onsuccess={handleSuccess}>
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-input-field field-name="Company__c"></lightning-input-field>
+                            <lightning-button type="submit" label="Save Role" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-tab>
+
+                <!-- 🔷 REQUIRED SKILLS -->
+                <lightning-tab label="Required Skills">
+                    <div class="formBox">
+                        <lightning-record-edit-form object-api-name="Required_Skill__c" onsuccess={handleSuccess}>
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Job_Role__c"></lightning-input-field>
+                            <lightning-input-field field-name="Skill__c"></lightning-input-field>
+                            <lightning-input-field field-name="Required_Level__c"></lightning-input-field>
+                            <lightning-button type="submit" label="Save Requirement" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-tab>
+
+                <!-- 🔴 DRIVE -->
+                <lightning-tab label="Drive">
+                    <div class="formBox">
+                        <lightning-record-edit-form object-api-name="Drive__c" onsuccess={handleSuccess}>
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-input-field field-name="Job_Role__c"></lightning-input-field>
+                            <lightning-button type="submit" label="Save Drive" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-tab>
+
+                <!-- 🧠 APPLICATION -->
+                <lightning-tab label="Application">
+                    <div class="formBox">
+                        <lightning-record-edit-form object-api-name="Application__c" onsuccess={handleSuccess}>
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Student__c"></lightning-input-field>
+                            <lightning-input-field field-name="Drive__c"></lightning-input-field>
+                            <lightning-button type="submit" label="Save Application" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-tab>
+
+                <!-- 🎯 INTERVIEW -->
+                <lightning-tab label="Interview Rounds">
+                    <div class="formBox">
+                        <lightning-record-edit-form object-api-name="Interview_Round__c" onsuccess={handleSuccess}>
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-input-field field-name="Application__c"></lightning-input-field>
+                            <lightning-button type="submit" label="Save Round" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-tab>
+
+                <!-- ⭐ SKILL GAP RESULTS -->
+                <lightning-tab label="Skill Gap Results">
+
+                    <div class="tableBox">
+
+                        <lightning-datatable
+                            key-field="Id"
+                            data={results}
+                            columns={columns}
+                            hide-checkbox-column>
+                        </lightning-datatable>
+
+                    </div>
+
+                </lightning-tab>
+
+            </lightning-tabset>
+
+        </div>
+
+    </lightning-card>
+
+</template>

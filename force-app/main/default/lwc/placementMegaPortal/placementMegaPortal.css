@@ -1,0 +1,38 @@
+.portalWrapper {
+    padding: 18px;
+    background: linear-gradient(135deg, #f8f9fb, #eef1f6);
+    border-radius: 12px;
+}
+
+.formBox {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-top: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.tableBox {
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    margin-top: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* ⭐ Status Colors */
+
+.statusReady {
+    color: #2e844a;
+    font-weight: 600;
+}
+
+.statusTraining {
+    color: #e0b000;
+    font-weight: 600;
+}
+
+.statusNotEligible {
+    color: #ba0517;
+    font-weight: 600;
+}
