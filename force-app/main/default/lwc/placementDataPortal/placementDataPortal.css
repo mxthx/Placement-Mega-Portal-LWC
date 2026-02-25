@@ -1,0 +1,19 @@
+.portalContainer {
+    padding: 10px;
+}
+
+.formContainer {
+    background: #f3f3f3;
+    padding: 16px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.buttonContainer {
+    margin-top: 12px;
+}
+
+lightning-input-field {
+    display: block;
+    margin-bottom: 10px;
+}

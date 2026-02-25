@@ -1,38 +1,83 @@
-.portalWrapper {
-    padding: 18px;
-    background: linear-gradient(135deg, #f8f9fb, #eef1f6);
-    border-radius: 12px;
+:host {
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    padding: 10px;
+
+    overflow: visible;   /* ✅ KEY FIX 🔥 */
 }
 
-.formBox {
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-    margin-top: 14px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+lightning-card {
+    border-radius: 20px;
 }
 
 .tableBox {
-    background: white;
-    padding: 18px;
-    border-radius: 14px;
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    margin-top: 12px;
+
+    overflow: visible;   /* ✅ IMPORTANT */
+}
+
+.skillRow {
+    display: flex;
+    gap: 18px;
+    align-items: stretch;
+    flex-wrap: wrap;
+
+    padding: 10px 14px;
     margin-top: 14px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
-/* ⭐ Status Colors */
-
-.statusReady {
-    color: #2e844a;
-    font-weight: 600;
+.skillRow lightning-combobox,
+.skillRow lightning-input {
+    flex: 1;
 }
 
-.statusTraining {
-    color: #e0b000;
-    font-weight: 600;
+.skillRow lightning-combobox {
+    min-width: 200px;
 }
 
-.statusNotEligible {
-    color: #ba0517;
-    font-weight: 600;
+lightning-combobox {
+    margin-bottom: 14px;
+}
+
+lightning-button {
+    margin-top: 18px;
+}
+
+lightning-button-icon {
+    margin-top: 18px;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 26px;
+    margin-top: 16px;
+
+    border-radius: 14px;
+    font-size: 14px;
+    color: #64748b;
+
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    border: 1px dashed rgba(100, 116, 139, 0.25);
+}
+
+lightning-datatable {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+}
+
+lightning-record-form {
+    margin-top: 10px;
+}
+
+lightning-tabset {
+    padding: 6px;
 }

@@ -1,0 +1,19 @@
+.portalWrapper {
+    padding: 10px;
+}
+
+.formBox {
+    background: #f3f3f3;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.buttonRow {
+    margin-top: 14px;
+}
+
+lightning-input-field {
+    display: block;
+    margin-bottom: 10px;
+}

@@ -2,6 +2,8 @@ public class SkillGapEngine {
 
     public static void calculateSkillGap(Id applicationId) {
 
+        /* ⭐ Fetch Application */
+
         Application__c app = [
             SELECT Id, Student__c, Drive__r.Job_Role__c
             FROM Application__c
@@ -12,58 +14,68 @@ public class SkillGapEngine {
         Id studentId = app.Student__c;
         Id jobRoleId = app.Drive__r.Job_Role__c;
 
-        /* Required Skills */
+        if(studentId == null || jobRoleId == null){
+            return;
+        }
+
+        /* ⭐ Required Skills */
+
         List<Required_Skill__c> requiredSkills = [
-            SELECT Skill__r.Name,
-                   Skill__c,
-                   Required_Level__c
+            SELECT Skill__c, Skill__r.Name, Required_Level__c
             FROM Required_Skill__c
             WHERE Job_Role__c = :jobRoleId
         ];
 
-        /* Student Skills */
+        if(requiredSkills.isEmpty()){
+            return;
+        }
+
+        /* ⭐ Student Skills */
+
         List<Student_Skill__c> studentSkills = [
-            SELECT Skill__c,
-                   Skill__r.Name,
-                   Profiency__c
+            SELECT Skill__c, Profiency__c
             FROM Student_Skill__c
             WHERE Student__c = :studentId
         ];
 
-        /* Build Student Skill Map */
-        Map<Id, Decimal> studentSkillLevel = new Map<Id, Decimal>();
+        /* ⭐ Map Student Skill Levels */
+
+        Map<Id, Decimal> studentSkillMap = new Map<Id, Decimal>();
 
         for(Student_Skill__c ss : studentSkills){
-            studentSkillLevel.put(ss.Skill__c, ss.Profiency__c);
+            studentSkillMap.put(ss.Skill__c, ss.Profiency__c);
         }
 
+        /* ⭐ Evaluation Engine */
+
         Decimal totalScore = 0;
-        Decimal maxScore = requiredSkills.size();
+        Decimal maxScore = 0;
 
         List<String> missingSkills = new List<String>();
 
         for(Required_Skill__c rs : requiredSkills){
 
-            Decimal studentLevel = studentSkillLevel.get(rs.Skill__c);
-
-            if(studentLevel == null){
-                missingSkills.add(rs.Skill__r.Name);
-                continue;
-            }
-
             Decimal requiredLevel = rs.Required_Level__c;
+            maxScore += requiredLevel;
 
-            if(requiredLevel > 0){
+            if(studentSkillMap.containsKey(rs.Skill__c)){
 
-                /* ⭐ Numeric Accuracy Logic */
+                Decimal studentLevel = studentSkillMap.get(rs.Skill__c);
 
-                Decimal ratio = studentLevel / requiredLevel;
+                if(studentLevel >= requiredLevel){
 
-                if(ratio > 1){
-                    ratio = 1;
+                    totalScore += requiredLevel;
+
+                } else {
+
+                    totalScore += studentLevel;
+
+                    missingSkills.add(rs.Skill__r.Name + ' (Low Proficiency)');
                 }
 
-                totalScore += ratio;
+            } else {
+
+                missingSkills.add(rs.Skill__r.Name);
             }
         }
 
@@ -73,27 +85,44 @@ public class SkillGapEngine {
             matchPercentage = (totalScore / maxScore) * 100;
         }
 
-        if(matchPercentage > 100){
-            matchPercentage = 100;
+        /* ⭐ Placement Status Logic */
+
+        String placementStatus;
+
+        if(matchPercentage >= 80){
+            placementStatus = 'Ready for Placement';
+        }
+        else if(matchPercentage >= 50){
+            placementStatus = 'Needs Training';
+        }
+        else{
+            placementStatus = 'Not Eligible';
         }
 
-        /* Insert Result */
+        /* ⭐ Prepare Missing Skills Text */
+
+        String missingSkillsText;
+
+        if(missingSkills.isEmpty()){
+            missingSkillsText = 'Fully Qualified';
+        }
+        else{
+            missingSkillsText = String.join(missingSkills, ', ');
+        }
+
+        /* ⭐ Insert Result */
+
         Skill_Gap_Result__c result = new Skill_Gap_Result__c();
 
         result.Student__c = studentId;
         result.Job_Role__c = jobRoleId;
         result.Match_Percentage__c = matchPercentage;
-        result.Missing_Skills__c = String.join(missingSkills, ', ');
+        result.Placement_Status__c = placementStatus;
 
-        if(matchPercentage >= 80){
-            result.Placement_Status__c = 'Ready for Placement';
-        }
-        else if(matchPercentage >= 50){
-            result.Placement_Status__c = 'Needs Training';
-        }
-        else{
-            result.Placement_Status__c = 'Not Eligible';
-        }
+        result.Missing_Skills__c = missingSkillsText;
+
+        /* ✅ HELPER FIELD FIX 🔥🔥🔥 */
+        result.Missing_Skills_Helper__c = missingSkillsText;
 
         insert result;
     }

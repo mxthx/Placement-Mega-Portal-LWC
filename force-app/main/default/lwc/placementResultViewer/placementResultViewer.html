@@ -1,0 +1,85 @@
+<template>
+
+    <lightning-card title="Placement Evaluation Portal">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-combobox
+                label="Select Student"
+                options={studentOptions}
+                onchange={handleStudentChange}>
+            </lightning-combobox>
+
+            <template if:true={result}>
+
+                <lightning-tabset class="slds-m-top_medium">
+
+                    <!-- 🟢 TAB 1 -->
+                    <lightning-tab label="Evaluation Summary">
+
+                        <div class="metricBox">
+
+                            <div class="metricLabel">Skill Match</div>
+                            <div class="metricHighlight">
+                                {matchPercent}%
+                            </div>
+
+                            <div class="metricLabel slds-m-top_small">
+                                Placement Status
+                            </div>
+
+                            <lightning-badge
+                                label={result.Placement_Status__c}
+                                class={badgeClass}>
+                            </lightning-badge>
+
+                        </div>
+
+                    </lightning-tab>
+
+                    <!-- 🟡 TAB 2 -->
+                    <lightning-tab label="Skill Details">
+
+                        <div class="metricBox">
+
+                            <div class="metricLabel">Missing Skills</div>
+
+                            <div class="metricValue">
+                                {missingSkills}
+                            </div>
+
+                        </div>
+
+                    </lightning-tab>
+
+                    <!-- 🔵 TAB 3 -->
+                    <lightning-tab label="Placement Insights">
+
+                        <div class="metricBox">
+
+                            <div class="metricLabel">Job Role</div>
+                            <div class="metricValue">
+                                {jobRoleName}
+                            </div>
+
+                            <div class="metricLabel slds-m-top_small">
+                                Candidate Readiness
+                            </div>
+
+                            <div class="metricValue">
+                                {readinessMessage}
+                            </div>
+
+                        </div>
+
+                    </lightning-tab>
+
+                </lightning-tabset>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+</template>

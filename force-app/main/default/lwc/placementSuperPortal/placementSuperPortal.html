@@ -1,0 +1,126 @@
+<template>
+
+    <lightning-card title="Placement Management Portal">
+
+        <div class="portalWrapper">
+
+            <lightning-tabset variant="scoped">
+
+                <!-- 🟢 STUDENT -->
+                <lightning-tab label="Student">
+
+                    <div class="formBox">
+
+                        <lightning-record-edit-form
+                            object-api-name="Student__c"
+                            onsuccess={handleSuccess}>
+
+                            <lightning-messages></lightning-messages>
+
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+                            <lightning-input-field field-name="CGPA__c"></lightning-input-field>
+
+                            <div class="buttonRow">
+                                <lightning-button
+                                    type="submit"
+                                    label="Save Student"
+                                    variant="brand">
+                                </lightning-button>
+                            </div>
+
+                        </lightning-record-edit-form>
+
+                    </div>
+
+                </lightning-tab>
+
+                <!-- 🟡 JOB ROLE -->
+                <lightning-tab label="Job Role">
+
+                    <div class="formBox">
+
+                        <lightning-record-edit-form
+                            object-api-name="Job_Role__c"
+                            onsuccess={handleSuccess}>
+
+                            <lightning-messages></lightning-messages>
+
+                            <lightning-input-field field-name="Name"></lightning-input-field>
+
+                            <div class="buttonRow">
+                                <lightning-button
+                                    type="submit"
+                                    label="Save Job Role"
+                                    variant="brand">
+                                </lightning-button>
+                            </div>
+
+                        </lightning-record-edit-form>
+
+                    </div>
+
+                </lightning-tab>
+
+                <!-- 🔵 REQUIRED SKILL -->
+                <lightning-tab label="Required Skill">
+
+                    <div class="formBox">
+
+                        <lightning-record-edit-form
+                            object-api-name="Required_Skill__c"
+                            onsuccess={handleSuccess}>
+
+                            <lightning-messages></lightning-messages>
+
+                            <lightning-input-field field-name="Job_Role__c"></lightning-input-field>
+                            <lightning-input-field field-name="Skill__c"></lightning-input-field>
+
+                            <div class="buttonRow">
+                                <lightning-button
+                                    type="submit"
+                                    label="Save Requirement"
+                                    variant="brand">
+                                </lightning-button>
+                            </div>
+
+                        </lightning-record-edit-form>
+
+                    </div>
+
+                </lightning-tab>
+
+                <!-- 🔴 APPLICATION -->
+                <lightning-tab label="Application">
+
+                    <div class="formBox">
+
+                        <lightning-record-edit-form
+                            object-api-name="Application__c"
+                            onsuccess={handleSuccess}>
+
+                            <lightning-messages></lightning-messages>
+
+                            <lightning-input-field field-name="Student__c"></lightning-input-field>
+                            <lightning-input-field field-name="Drive__c"></lightning-input-field>
+
+                            <div class="buttonRow">
+                                <lightning-button
+                                    type="submit"
+                                    label="Save Application"
+                                    variant="brand">
+                                </lightning-button>
+                            </div>
+
+                        </lightning-record-edit-form>
+
+                    </div>
+
+                </lightning-tab>
+
+            </lightning-tabset>
+
+        </div>
+
+    </lightning-card>
+
+</template>
